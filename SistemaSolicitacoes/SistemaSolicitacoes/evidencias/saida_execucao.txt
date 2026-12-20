@@ -1,0 +1,45 @@
+=== 01 - CRIAÇÃO DE SOLICITAÇÕES ===
+#1 | Troca de lâmpada | prioridade=BAIXA | status=ABERTA | solicitante=Nicolas | atendente=-
+#2 | Rede fora do ar | prioridade=ALTA | status=ABERTA | solicitante=Nicolas | atendente=-
+
+=== 02 - VALIDAÇÃO (título vazio) ===
+Erro esperado: Título é obrigatório.
+
+=== 03 - INÍCIO DO ATENDIMENTO ===
+#2 | Rede fora do ar | prioridade=ALTA | status=EM_ATENDIMENTO | solicitante=Nicolas | atendente=Guts
+
+=== 04 - PAUSAR E RETOMAR ===
+Pausada : #2 | Rede fora do ar | prioridade=ALTA | status=PAUSADA | solicitante=Nicolas | atendente=Guts
+Retomada: #2 | Rede fora do ar | prioridade=ALTA | status=EM_ATENDIMENTO | solicitante=Nicolas | atendente=Guts
+
+=== 05 - CONCLUIR E BLOQUEAR ===
+Concluída: #2 | Rede fora do ar | prioridade=ALTA | status=CONCLUIDA | solicitante=Nicolas | atendente=Guts
+Erro esperado: Transição inválida: CONCLUIDA -> PAUSADA.
+Erro esperado: Transição inválida: solicitação já finalizada (CONCLUIDA).
+
+=== 06 - POLIMORFISMO ===
+Regra de prioridade (mesma chamada, regras diferentes):
+  Regra Padrão -> BAIXA
+  Regra TI     -> ALTA
+
+Usuários (mesmo método getPerfil(), respostas diferentes):
+  Nicolas -> Solicitante do setor Produção
+  Guts -> Atendente da área TI
+
+=== 07 - LISTAGENS ===
+Todas:
+  #1 | Troca de lâmpada | prioridade=BAIXA | status=ABERTA | solicitante=Nicolas | atendente=-
+  #2 | Rede fora do ar | prioridade=ALTA | status=CONCLUIDA | solicitante=Nicolas | atendente=Guts
+  #3 | Servidor com lentidão | prioridade=ALTA | status=ABERTA | solicitante=Nicolas | atendente=-
+
+Status ABERTA:
+  #1 | Troca de lâmpada | prioridade=BAIXA | status=ABERTA | solicitante=Nicolas | atendente=-
+  #3 | Servidor com lentidão | prioridade=ALTA | status=ABERTA | solicitante=Nicolas | atendente=-
+
+Status CONCLUIDA:
+  #2 | Rede fora do ar | prioridade=ALTA | status=CONCLUIDA | solicitante=Nicolas | atendente=Guts
+
+Prioridade ALTA:
+  #2 | Rede fora do ar | prioridade=ALTA | status=CONCLUIDA | solicitante=Nicolas | atendente=Guts
+  #3 | Servidor com lentidão | prioridade=ALTA | status=ABERTA | solicitante=Nicolas | atendente=-
+
